@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WellNest Healthcare | Your Health, Our Priority</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7fbfa;
+    color: #183b39;
+    line-height: 1.6;
+}
+
+:root {
+    --primary: #087f72;
+    --dark: #064e47;
+    --light: #e8f6f3;
+    --accent: #d8f1eb;
+    --white: #ffffff;
+}
+
+/* NAVBAR */
+header {
+    background: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px rgba(0,0,0,.06);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #344b49;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: var(--dark);
+    border: none;
+    background: none;
+}
+
+/* HERO */
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+    background: linear-gradient(110deg, #e8f6f3 45%, #d0eee6 100%);
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.tag {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    margin: 20px 0;
+    color: var(--dark);
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: #607875;
+    margin-bottom: 28px;
+    font-size: 17px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 90%;
+    max-width: 500px;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 45% 45% 15px 15px;
+    box-shadow: 0 15px 35px rgba(0,80,70,.15);
+}
+
+/* COMMON */
+section {
+    padding: 85px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #718783;
+}
+
+/* FEATURES */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    margin-top: -35px;
+    position: relative;
+    padding: 0 7%;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,.07);
+}
+
+.feature-card .icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    color: #728581;
+    font-size: 14px;
+}
+
+/* ABOUT */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    color: var(--dark);
+    margin: 15px 0;
+}
+
+.about-content p {
+    color: #718783;
+    margin-bottom: 20px;
+}
+
+.check {
+    margin: 12px 0;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+/* SERVICES */
+.services {
+    background: #edf8f5;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.service-card {
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    transition: .3s;
+    border: 1px solid #e8efed;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.service-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.service-card p {
+    color: #718783;
+    font-size: 14px;
+}
+
+/* DOCTORS */
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.doctor-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,.06);
+    text-align: center;
+}
+
+.doctor-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.doctor-info {
+    padding: 22px;
+}
+
+.doctor-info h3 {
+    color: var(--dark);
+}
+
+.doctor-info p {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+/* APPOINTMENT */
+.appointment {
+    background: linear-gradient(120deg,#064e47,#087f72);
+    color: white;
+}
+
+.appointment .section-title h2,
+.appointment .section-title p {
+    color: white;
+}
+
+.booking-box {
+    background: white;
+    color: #183b39;
+    max-width: 850px;
+    padding: 40px;
+    border-radius: 15px;
+    margin: auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9e5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.booking-box button {
+    width: 100%;
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* CONTACT */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.contact-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.contact-card h3 {
+    color: var(--dark);
+    margin: 10px 0;
+}
+
+/* FOOTER */
+footer {
+    background: #073d38;
+    color: white;
+    padding: 45px 7% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 30px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p,
+footer a {
+    color: #c3d9d4;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+footer a {
+    display: block;
+    margin: 8px 0;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #37635e;
+    padding-top: 20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .service-grid,
+    .doctor-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        box-shadow: 0 8px 15px rgba(0,0,0,.08);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 55px 6%;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+        padding: 0 6%;
+    }
+
+    .service-grid,
+    .doctor-grid,
+    .contact-grid,
+    .form-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-box {
+        padding: 25px 18px;
+    }
+
+    .section-title h2,
+    .about-content h2 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">WellNest<span>+</span></div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#contact">Contact</a>
+        <a href="#appointment" class="btn">Book Appointment</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">WELCOME TO WELLNEST HEALTHCARE</span>
+
+        <h1>Your Health,<br>
+        Our <span>Priority.</span></h1>
+
+        <p>
+            Experience compassionate care, advanced medical technology,
+            and expert healthcare professionals dedicated to your well-being.
+        </p>
+
+        <a href="#appointment" class="btn">Book An Appointment →</a>
+    </div>
+
+    <div class="hero-image">
+        <img
+        src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=900"
+        alt="Modern healthcare professional">
+    </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+    <div class="feature-card">
+        <div class="icon">🩺</div>
+        <h3>Expert Doctors</h3>
+        <p>Experienced medical professionals.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">🏥</div>
+        <h3>Modern Facilities</h3>
+        <p>Advanced healthcare infrastructure.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">❤️</div>
+        <h3>Patient First</h3>
+        <p>Compassionate and personalized care.</p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="about-image">
+        <img
+        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+        alt="Healthcare consultation">
+    </div>
+
+    <div class="about-content">
+        <span class="tag">ABOUT WELLNEST</span>
+
+        <h2>Care That Makes You Feel Better</h2>
+
+        <p>
+            At WellNest Healthcare, we believe everyone deserves
+            quality healthcare. Our mission is to provide trusted,
+            affordable and patient-focused medical services.
+        </p>
+
+        <div class="check">✓ Experienced Healthcare Team</div>
+        <div class="check">✓ Advanced Medical Technology</div>
+        <div class="check">✓ Personalized Patient Care</div>
+        <div class="check">✓ Comfortable Environment</div>
+
+        <br>
+        <a href="#contact" class="btn">Learn More</a>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="section-title">
+        <span class="tag">OUR SERVICES</span>
+        <h2>Healthcare For Every Need</h2>
+        <p>Comprehensive medical care under one roof.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">❤️</div>
+            <h3>Cardiology</h3>
+            <p>Heart health evaluation and cardiac care services.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🧠</div>
+            <h3>Neurology</h3>
+            <p>Specialized care for brain and nervous system health.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🦴</div>
+            <h3>Orthopedics</h3>
+            <p>Bone, joint and musculoskeletal healthcare.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">👶</div>
+            <h3>Pediatrics</h3>
+            <p>Dedicated healthcare for infants and children.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🩻</div>
+            <h3>Diagnostics</h3>
+            <p>Medical testing and diagnostic support.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>General Medicine</h3>
+            <p>Primary care and general medical consultations.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+    <div class="section-title">
+        <span class="tag">OUR SPECIALISTS</span>
+        <h2>Meet Our Doctors</h2>
+        <p>Dedicated professionals committed to your health.</p>
+    </div>
+
+    <div class="doctor-grid">
+
+        <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600"
+            alt="Doctor profile">
+            <div class="doctor-info">
+                <h3>Dr. James Wilson</h3>
+                <p>Cardiologist</p>
+            </div>
+        </div>
+
+        <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600"
+            alt="Doctor profile">
+            <div class="doctor-info">
+                <h3>Dr. Sarah Miller</h3>
+                <p>General Physician</p>
+            </div>
+        </div>
+
+        <div class="doctor-card">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600"
+            alt="Doctor profile">
+            <div class="doctor-info">
+                <h3>Dr. David Anderson</h3>
+                <p>Orthopedic Specialist</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment" id="appointment">
+    <div class="section-title">
+        <span class="tag">BOOK YOUR VISIT</span>
+        <h2>Make An Appointment</h2>
+        <p>Fill in your details and request a consultation.</p>
+    </div>
+
+    <div class="booking-box">
+        <form id="appointmentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="patientName">Full Name *</label>
+                    <input type="text" id="patientName"
+                    placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientEmail">Email Address *</label>
+                    <input type="email" id="patientEmail"
+                    placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientPhone">Phone Number *</label>
+                    <input type="tel" id="patientPhone"
+                    placeholder="10 digit mobile number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department *</label>
+                    <select id="department" required>
+                        <option value="">Select Department</option>
+                        <option>Cardiology</option>
+                        <option>Neurology</option>
+                        <option>Orthopedics</option>
+                        <option>Pediatrics</option>
+                        <option>Diagnostics</option>
+                        <option>General Medicine</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Appointment Date *</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Preferred Time *</label>
+                    <select id="time" required>
+                        <option value="">Select Time</option>
+                        <option>09:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>12:00 PM</option>
+                        <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="reason">Additional Message</label>
+                    <textarea id="reason" rows="4"
+                    placeholder="Write your message (optional)"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">
+                Submit Appointment Request →
+            </button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </form>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-title">
+        <span class="tag">CONTACT US</span>
+        <h2>We Are Here For You</h2>
+        <p>Reach out to our healthcare team.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <div class="service-icon">📍</div>
+            <h3>Our Location</h3>
+            <p>WellNest Healthcare, Your City, India</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="service-icon">📞</div>
+            <h3>Call Us</h3>
+            <p>+91 98765 43210</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="service-icon">✉️</div>
+            <h3>Email Us</h3>
+            <p>info@wellnesthealthcare.com</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+
+        <div>
+            <h3>WellNest Healthcare+</h3>
+            <p>
+                Your trusted healthcare partner.
+                Caring for your health with compassion,
+                expertise and dedication.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#doctors">Our Doctors</a>
+        </div>
+
+        <div>
+            <h3>Our Services</h3>
+            <a href="#services">Cardiology</a>
+            <a href="#services">Neurology</a>
+            <a href="#services">Pediatrics</a>
+            <a href="#services">Diagnostics</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>© <span id="year"></span> WellNest Healthcare. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+
+// MOBILE MENU
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", function() {
+    navbar.classList.toggle("active");
+    menuBtn.textContent =
+        navbar.classList.contains("active") ? "✕" : "☰";
+});
+
+// CLOSE MENU AFTER CLICK
+document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+        navbar.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// CURRENT YEAR
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// PREVENT PAST APPOINTMENT DATES
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+// APPOINTMENT FORM
+const form = document.getElementById("appointmentForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const name =
+        document.getElementById("patientName").value.trim();
+
+    const email =
+        document.getElementById("patientEmail").value.trim();
+
+    const phone =
+        document.getElementById("patientPhone").value.trim();
+
+    const department =
+        document.getElementById("department").value;
+
+    const date =
+        document.getElementById("date").value;
+
+    const time =
+        document.getElementById("time").value;
+
+    if (!name || !email || !phone || !department || !date || !time) {
+        message.style.color = "red";
+        message.textContent = "Please complete all required fields.";
+        return;
+    }
+
+    if (phone.length !== 10 || !/^[0-9]{10}$/.test(phone)) {
+        message.style.color = "red";
+        message.textContent = "Please enter a valid 10-digit phone number.";
+        return;
+    }
+
+    if (date < localToday) {
+        message.style.color = "red";
+        message.textContent = "Please select a valid future date.";
+        return;
+    }
+
+    message.style.color = "#087f72";
+    message.textContent =
+        "Thank you, " + name +
+        "! Your appointment request has been received in this demo.";
+
+    form.reset();
+    dateInput.min = localToday;
+
+});
+
+</script>
+
+</body>
+</html>
